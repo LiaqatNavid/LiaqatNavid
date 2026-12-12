@@ -1,74 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
-:root {
-  --bg-obsidian: #06060b;
-  --bg-elevated: #0e0e18;
-  --violet-primary: #8b5cf6;
-  --violet-bright: #a855f7;
-  --cyan-highlight: #22d3ee;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-}
-
 html {
-  background-color: #06060b;
-  color: #f8fafc;
+  scroll-behavior: smooth;
+  background-color: #f8fafc;
+  color: #0f172a;
   font-family: "Inter", sans-serif;
-  scroll-behavior: auto;
 }
 
 body {
-  background-color: #06060b;
-  color: #f8fafc;
+  background-color: #f8fafc;
+  color: #0f172a;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
 .font-mono-code {
   font-family: "JetBrains Mono", monospace;
 }
 
-.glass-card {
-  background: rgba(14, 14, 24, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(168, 85, 247, 0.18);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px -12px rgba(139, 92, 246, 0.16);
+.bento-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.glass-card-hover {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(37, 99, 235, 0.06);
 }
 
-.glass-card-hover:hover {
-  border-color: rgba(168, 85, 247, 0.45);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.8), 0 0 36px -8px rgba(139, 92, 246, 0.28);
-}
-
-.ambient-violet-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.16) 0%, rgba(34, 211, 238, 0.04) 45%, transparent 72%);
-  pointer-events: none;
-}
-
-::-webkit-scrollbar {
-  width: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #06060b;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.38);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.65);
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
